@@ -31,8 +31,6 @@ A curated collection of resources for learning low-level programming from the gr
 - [Roadmap](#roadmap)
   - [1. Basic Electronics](#1-basic-electronics)
   - [2. Assembly](#2-assembly)
-    - [What is Assembly ?](#what-is-assembly-)
-    - [A Few Terms You'll See](#a-few-terms-youll-see)
     - [How Much Assembly Do You Need ?](#how-much-assembly-do-you-need-)
     - [Picking an Architecture](#picking-an-architecture)
       - [x86-64](#x86-64)
@@ -479,11 +477,7 @@ Chain a few of these together and you can add multi-bit numbers, which is exactl
 
 ## 2. Assembly
 
-Once you've seen how gates and circuits work, the next question is how a CPU gets told what to do with them. [Assembly](https://en.wikipedia.org/wiki/Assembly_language) is the answer. It's the lowest-level language you can comfortably read and write, and there's very little standing between you and the hardware.
-
-### What is Assembly ?
-
-Every CPU family defines an instruction set architecture (ISA), which is the set of instructions, registers, and memory rules that software can use. Assembly is the readable text form of those instructions, the step right above the machine code from the layers diagram earlier. Most assembly instructions map one to one to a machine instruction, although an assembler also gives you labels, directives, macros, and sometimes pseudo-instructions that expand into real ones.
+Once you've seen how gates and circuits work, the next question is how a CPU gets told what to do with them. [Assembly](https://en.wikipedia.org/wiki/Assembly_language) is the answer. Every CPU family defines an instruction set architecture (ISA), which is the set of instructions, registers, and memory rules that software can use. Assembly is the readable text form of those instructions, the step right above the machine code from the layers diagram earlier. Most assembly instructions map one to one to a machine instruction, although an assembler also gives you labels, directives, macros, and sometimes pseudo-instructions that expand into real ones.
 
 Here's a tiny C function and the x86-64 assembly (Intel syntax) that GCC produces for it with optimization turned on:
 
@@ -500,17 +494,6 @@ add:
 ```
 
 > **Reading it:** On Linux, the System V calling convention passes the first two integer arguments in the registers `rdi` and `rsi`, and the return value goes back in `eax`. `lea` is normally used to compute addresses, but compilers also use it as a cheap way to add two registers. One line of C became two instructions, and no function-call machinery is left except the `ret`.
-
-### A Few Terms You'll See
-
-Assembly comes with its own vocabulary. Here are the basic terms, using the example above:
-
-- **Instruction:** a single command for the CPU, like `lea` or `ret`.
-- **Register:** a tiny, very fast storage slot inside the CPU. `rdi`, `rsi`, and `eax` are registers.
-- **Operand:** the thing an instruction works on, such as a register, a memory address, or a constant. In `lea eax, [rdi + rsi]`, both `eax` and `[rdi + rsi]` are operands.
-- **Label:** a name for a spot in the code, like `add:`, which other instructions can jump or call to.
-- **Directive:** a command for the assembler instead of the CPU, like `.section` or `.global`. It controls how the file gets assembled and doesn't become a machine instruction.
-- **Comment:** notes for humans that the assembler ignores. The marker depends on the assembler (`;`, `#`, or `//`).
 
 ### How Much Assembly Do You Need ?
 
@@ -602,28 +585,6 @@ With some electronics and assembly behind you, start building a strong base in c
 
 Learn how data is represented (two's complement for signed integers, IEEE 754 for floating point, endianness, alignment), how the CPU fetches, decodes, and executes instructions, and how memory is organized, from registers and [caches](https://en.wikipedia.org/wiki/Cache_(computing)) down to RAM, storage, and virtual memory. The deeper you go, the more things like binary, [microarchitecture](https://en.wikipedia.org/wiki/Microarchitecture), [ISA](https://en.wikipedia.org/wiki/Instruction_set_architecture), [registers](https://en.wikipedia.org/wiki/Processor_register), and instruction execution will matter.
 
-Two of those ideas are easy to see in a few lines of C:
-
-```c
-#include <stdio.h>
-#include <stdint.h>
-
-int main(void) {
-    // Endianness: how are the bytes of a 32-bit number ordered in memory?
-    uint32_t x = 0x12345678;
-    uint8_t *bytes = (uint8_t *)&x;
-    printf("%02x %02x %02x %02x\n", bytes[0], bytes[1], bytes[2], bytes[3]);
-
-    // Two's complement: what does -1 look like in binary?
-    int8_t n = -1;
-    printf("%02x\n", (uint8_t)n);
-
-    return 0;
-}
-```
-
-> **What you'll see:** On most modern machines (x86-64 and ARM in their usual mode) the first line prints `78 56 34 12`. The least significant byte is stored first, which is called **little-endian**. The second line prints `ff`, because in two's complement, -1 is all bits set to 1. The idea behind two's complement is that the same adder circuit works for positive and negative numbers, which is why CPUs use it.
-
 The better you understand how a computer works inside, the easier it is to see what happens when your code runs. Plenty of confusing low-level concepts start making sense once these fundamentals are in place.
 
 - **[Exploring How Computers Work](https://www.youtube.com/watch?v=QZwneRb-zqA)**
@@ -643,33 +604,6 @@ Once you understand the basics of how computers work, it's time to learn C. Havi
 - Memory allocation, and the stack versus the heap
 - Data representation and bitwise operations
 - Undefined behavior (see [What Does C Expect From You ?](#what-does-c-expect-from-you-))
-
-Try to look past what your code does and ask how it actually works. Where is the data stored ? What happens in memory when a function is called ? How does the program read and change data ? Thinking this way gets you far more out of C than just memorizing the syntax.
-
-Here are two small examples of the kind of thing you should be able to explain by the end of this step.
-
-**Stack vs heap:**
-
-```c
-void example(void) {
-    int on_stack = 42;                    // lives in this function's stack frame
-    int *on_heap = malloc(sizeof(int));   // lives on the heap until you free it
-    *on_heap = 42;
-
-    free(on_heap);                        // heap memory is your responsibility
-}                                         // on_stack disappears automatically here
-```
-
-> Stack memory is fast and cleaned up automatically when the function returns, but it's limited in size. Heap memory is much larger and lives as long as you want, but you have to manage it yourself, and forgetting to `free()` it is a memory leak.
-
-**Struct padding:**
-
-```c
-struct A { char c; int i; char d; };   // typically 12 bytes
-struct B { int i; char c; char d; };   // typically 8 bytes
-```
-
-> Both structs hold the same data, but the sizes differ. CPUs prefer values to sit at addresses that are a multiple of their size (alignment), so the compiler inserts invisible padding bytes. In `A`, padding goes after `c` and after `d`. Ordering members from largest to smallest in `B` wastes less space. You can check with `sizeof`.
 
 - **[All Resources of C Language](https://www.c-language.org/resources)**
 - **[Beej's Guide to C Programming](https://beej.us/guide/bgc/)**

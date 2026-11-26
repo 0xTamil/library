@@ -12,49 +12,43 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
     <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-
-    <button id="navToggle" class="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-    </button>
-    <div class="scrim" id="scrim"></div>
-
-    <div class="app-shell">
-
-        <aside class="sidebar" id="sidebar" aria-label="Site navigation">
-            <a class="sidebar-brand" href="#">
-                <span class="sidebar-brand-title">Nira</span>
-                <span class="sidebar-brand-tag">Awesome Low Level</span>
+    <header class="topbar">
+        <div class="wrap topbar-inner">
+            <a class="brand" href="#">
+                <span class="brand-title">Nira</span>
+                <span class="brand-tag">Awesome Low Level</span>
             </a>
+            <a id="sourceLink" class="source-link" href="https://github.com/nira-community/awesome-low-level"
+                target="_blank" rel="noopener">Source on GitHub</a>
+        </div>
+    </header>
 
-            <nav class="sidebar-nav">
-                <p class="sidebar-label">Contents</p>
-                <div id="toc" class="toc">
-                    <div class="toc-skeleton">
-                        <span></span><span></span><span></span><span></span><span></span>
-                    </div>
-                </div>
-            </nav>
+    <main class="wrap page">
+        <nav class="crumbs" id="crumbs" aria-label="Breadcrumb" hidden></nav>
 
-            <div class="sidebar-footer">
-                <a id="sourceLink" class="source-link" href="https://github.com/nira-community/awesome-low-level"
-                    target="_blank" rel="noopener">Source on GitHub</a>
+        <section class="toc-box" id="tocBox" aria-label="Contents" hidden>
+            <div class="toc-head">
+                <span class="toc-title">Contents</span>
+                <button type="button" class="toc-tool" id="tocExpandAll">expand all</button>
+                <button type="button" class="toc-tool" id="tocHide" aria-controls="toc"
+                    aria-expanded="true">hide</button>
             </div>
-        </aside>
+            <div id="toc"></div>
+        </section>
 
-        <main class="main-area">
-            <div class="content" id="content">
-                <p class="status">Loading README from GitHub…</p>
-            </div>
-        </main>
+        <article class="content" id="content">
+            <p class="status">Loading README from GitHub…</p>
+        </article>
 
-    </div>
+        <nav class="pager" id="pager" aria-label="Section navigation" hidden></nav>
+    </main>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/11.1.1/marked.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>

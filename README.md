@@ -36,7 +36,7 @@ A curated collection of resources for learning low-level programming from the gr
       - [x86-64](#x86-64)
       - [ARM](#arm)
       - [RISC-V](#risc-v)
-    - [Practice: Read What the Compiler Writes](#practice-read-what-the-compiler-writes)
+    - [Read What the Compiler Writes](#read-what-the-compiler-writes)
   - [3. Computer Fundamentals](#3-computer-fundamentals)
   - [4. C Programming](#4-c-programming)
   - [5. Practice Data Structures & Algorithms](#5-practice-data-structures--algorithms)
@@ -565,7 +565,7 @@ RISC-V is an open instruction set that anyone can implement without paying licen
 - **[RISCV Learn](https://github.com/riscv/learn)**
 - **[Easy RISCV](https://easyriscv.dram.page/)**
 
-### Practice: Read What the Compiler Writes
+### Read What the Compiler Writes
 
 Learn the basics here first, then once you reach C a couple of steps later, come back and write small C programs and compare them with the assembly the compiler produces. You can try it yourself by saving the `add` function from earlier as `add.c`:
 
@@ -596,14 +596,7 @@ The better you understand how a computer works inside, the easier it is to see w
 
 <img width="150" alt="c_512x512" src="https://github.com/user-attachments/assets/4b52552b-d591-4bf8-9d59-64f2e86d61cc" />
 
-Once you understand the basics of how computers work, it's time to learn C. Having seen some assembly already, you'll find it easier to picture what a pointer or a stack frame really is. As you go, pay attention to these topics, since they're the foundation for low-level programming:
-
-- Pointers and pointer arithmetic
-- Arrays
-- Structs, including padding and alignment
-- Memory allocation, and the stack versus the heap
-- Data representation and bitwise operations
-- Undefined behavior (see [What Does C Expect From You ?](#what-does-c-expect-from-you-))
+Once you understand the basics of how computers work, it's time to learn C. Having seen some assembly already, you'll find it easier to picture what a pointer or a stack frame really is. As you go, pay attention to the topics that form the foundation of low-level programming: pointers and pointer arithmetic, arrays, structs (including padding and alignment), memory allocation and the difference between the stack and the heap, data representation and bitwise operations, and undefined behavior (see [What Does C Expect From You ?](#what-does-c-expect-from-you-)).
 
 - **[All Resources of C Language](https://www.c-language.org/resources)**
 - **[Beej's Guide to C Programming](https://beej.us/guide/bgc/)**

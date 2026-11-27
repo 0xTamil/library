@@ -25,23 +25,51 @@
                 <span class="brand-title">Nira</span>
                 <span class="brand-tag">Awesome Low Level</span>
             </a>
-            <a id="sourceLink" class="source-link" href="https://github.com/nira-community/awesome-low-level"
-                target="_blank" rel="noopener">Source on GitHub</a>
+            <a class="source-link" href="https://github.com/nira-community/awesome-low-level" target="_blank"
+                rel="noopener">Source on GitHub</a>
         </div>
     </header>
 
     <main class="wrap page">
         <nav class="crumbs" id="crumbs" aria-label="Breadcrumb" hidden></nav>
 
-        <section class="toc-box" id="tocBox" aria-label="Contents" hidden>
-            <div class="toc-head">
-                <span class="toc-title">Contents</span>
-                <button type="button" class="toc-tool" id="tocExpandAll">expand all</button>
-                <button type="button" class="toc-tool" id="tocHide" aria-controls="toc"
-                    aria-expanded="true">hide</button>
-            </div>
-            <div id="toc"></div>
-        </section>
+        <div class="hub" id="hub">
+            <section class="box toc-box" id="tocBox" aria-label="Contents" hidden>
+                <div class="box-head">
+                    <span class="box-title">Contents</span>
+                    <button type="button" class="toc-tool" id="tocExpandAll">expand all</button>
+                    <button type="button" class="toc-tool" id="tocHide" aria-controls="toc"
+                        aria-expanded="true">hide</button>
+                </div>
+                <div id="toc"></div>
+            </section>
+
+            <section class="box community" id="community" aria-label="Community" hidden>
+                <div class="box-head">
+                    <span class="box-title">Community</span>
+                </div>
+
+                <div class="cm-actions">
+                    <a class="cm-btn cm-primary" href="https://discord.gg/your-invite" target="_blank"
+                        rel="noopener">Join the Discord</a>
+                    <a class="cm-btn" href="https://github.com/nira-community/awesome-low-level" target="_blank"
+                        rel="noopener">★ Star on GitHub</a>
+                </div>
+                <div class="cm-stats" id="cmStats" hidden></div>
+
+                <div id="cmContribs" hidden>
+                    <p class="cm-label">Contributors</p>
+                    <div class="cm-avatars" id="cmAvatars"></div>
+                </div>
+
+                <ul class="cm-links">
+                    <li><a href="https://github.com/nira-community/awesome-low-level/issues/new" target="_blank"
+                            rel="noopener">Suggest a resource</a></li>
+                    <li><a href="https://github.com/nira-community/awesome-low-level?tab=contributing-ov-file"
+                            target="_blank" rel="noopener">Add a resource</a></li>
+                </ul>
+            </section>
+        </div>
 
         <article class="content" id="content">
             <p class="status">Loading README from GitHub…</p>
@@ -52,8 +80,7 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/11.1.1/marked.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
-    <script src="toc.js" defer></script>
-    <script src="script.js" defer></script>
+    <script type="module" src="scripts/main.js"></script>
 </body>
 
 </html>

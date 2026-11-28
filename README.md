@@ -561,7 +561,7 @@ RISC-V is an open instruction set that anyone can implement without paying licen
 
 > You don't need a RISC-V board to start. Simulators and emulators like QEMU let you run RISC-V programs on your normal computer.
 
-- **[RISCV Learn](https://github.com/riscv/learn)**
+- **[RISCV Learn](https://github.com/riscv/learn)** (free)
 - **[Easy RISCV](https://easyriscv.dram.page/)**
 
 ### Read What the Compiler Writes

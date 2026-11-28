@@ -720,17 +720,17 @@ body {
     font-weight: 600;
 }
 
-/* free / paid tags */
+/* tags */
 .content .tag {
     display: inline-block;
-    margin-left: 6px;
-    padding: 0 6px;
+    margin-left: 5px;
+    padding: 0 4px;
     border-radius: var(--radius);
     color: #000000;
-    font-size: var(--fs-2xs);
+    font-size: 0.625rem;
     font-weight: 600;
-    line-height: 1.6;
-    letter-spacing: 0.04em;
+    line-height: 1.5;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
     vertical-align: middle;
 }

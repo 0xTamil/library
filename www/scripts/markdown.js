@@ -62,7 +62,7 @@ function prepareLinks(root) {
 
 const TAG_PATTERN = /^(\s*)\((free|paid)\)/i;
 
-// Turns "(free)" / "(paid)" right after a link into a small tag.
+// Tag system
 function prepareTags(root) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const hits = [];

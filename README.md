@@ -440,7 +440,7 @@ Now that you have a rough idea of what low-level programming is, it's time to st
 
 Take your time with the roadmap. Low-level programming is a broad field, and it's normal for some topics to take longer than others. Focus on actually understanding the fundamentals instead of rushing through them.
 
-Each section in the roadmap starts with a short explanation, followed by a list of recommended resources. They're mostly in priority order, so start with the first one and work down the list when you want another explanation or a deeper look. Some sections put a book before the official website, while others start with the official docs, so just follow the order given.
+Each section in the roadmap starts with a short explanation, followed by a list of recommended resources. They're mostly in priority order, so start with the first one and work down the list when you want another explanation or a deeper look. Some sections put a book before the official website, while others start with the official docs, so just follow the order given. Every resource is also tagged **free** or **paid**, so you can see the cost before you click. Plenty of excellent material is free, and paid resources are only listed when they're worth the money.
 
 > One of the most useful skills a programmer can have is finding and understanding information on their own. Tutorials are great, but they shouldn't be your only way of learning. Get comfortable reading documentation, researching topics, trying things in code, and figuring stuff out yourself, because that will help you long after you finish this roadmap.
 
@@ -471,8 +471,8 @@ To see how simple the building blocks are, here's how a 1-bit adder works. It ta
 
 Chain a few of these together and you can add multi-bit numbers, which is exactly what the arithmetic unit inside a CPU does.
 
-- **[MIT OpenCourseWare: Circuits & Electronics](https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/)**
-- **[Nand2Tetris](https://www.nand2tetris.org/)**
+- **[MIT OpenCourseWare: Circuits & Electronics](https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/)** (free)
+- **[Nand2Tetris](https://www.nand2tetris.org/)** (free)
 
 ## 2. Assembly
 
@@ -534,7 +534,7 @@ add eax, ebx              addl %ebx, %eax
 
 > Notice that the operand order is reversed. Intel puts the destination first, AT&T puts it last. This trips up almost every beginner at least once.
 
-- **[Introduction to x86-64](https://github.com/0xAX/asm)**
+- **[Introduction to x86-64](https://github.com/0xAX/asm)** (free)
 
 #### ARM
 
@@ -550,8 +550,8 @@ add w1, w1, w2      // arithmetic only works on registers
 
 > ARM comes in more than one flavor. 64-bit ARM (AArch64) is what you find in phones, Macs, and servers, while 32-bit ARM, especially Cortex-M with the Thumb instruction set, is common on microcontrollers. Check which one a resource teaches before you dive in.
 
-- **[ARM Assembly Basics (Azeria Labs)](https://azeria-labs.com/writing-arm-assembly-part-1/)**
-- **[Arm Architecture Reference Manual](https://developer.arm.com/documentation/ddi0487/latest)**
+- **[ARM Assembly Basics (Azeria Labs)](https://azeria-labs.com/writing-arm-assembly-part-1/)** (free)
+- **[Arm Architecture Reference Manual](https://developer.arm.com/documentation/ddi0487/latest)** (free)
 
 #### RISC-V
 
@@ -562,7 +562,7 @@ RISC-V is an open instruction set that anyone can implement without paying licen
 > You don't need a RISC-V board to start. Simulators and emulators like QEMU let you run RISC-V programs on your normal computer.
 
 - **[RISCV Learn](https://github.com/riscv/learn)** (free)
-- **[Easy RISCV](https://easyriscv.dram.page/)**
+- **[Easy RISCV](https://easyriscv.dram.page/)** (free)
 
 ### Read What the Compiler Writes
 
@@ -576,7 +576,7 @@ gcc -S -O1 -masm=intel add.c -o add.s   # writes the assembly to add.s
 
 Compiler Explorer shows the same thing side by side with your code in the browser. Change the code a bit, watch how the output changes. After a while you'll have a pretty good idea of what the compiler does for you behind the scenes.
 
-- **[Compiler Explorer](https://godbolt.org/)**
+- **[Compiler Explorer](https://godbolt.org/)** 
 
 ## 3. Computer Fundamentals
 
@@ -587,9 +587,9 @@ Learn how data is represented (two's complement for signed integers, IEEE 754 fo
 The better you understand how a computer works inside, the easier it is to see what happens when your code runs. Plenty of confusing low-level concepts start making sense once these fundamentals are in place.
 
 - **[Exploring How Computers Work](https://www.youtube.com/watch?v=QZwneRb-zqA)**
-- **[Computer Systems: A Programmer's Perspective](https://www.amazon.com/dp/9332573905/)**
-- **[The Hidden Language of Computer Hardware and Software](https://charlespetzold.com/code/)**
-- **[Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/)**
+- **[Computer Systems: A Programmer's Perspective](https://www.amazon.com/dp/9332573905/)** (paid)
+- **[The Hidden Language of Computer Hardware and Software](https://charlespetzold.com/code/)** (paid)
+- **[Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/)** (paid)
 
 ## 4. C Programming
 
@@ -597,11 +597,11 @@ The better you understand how a computer works inside, the easier it is to see w
 
 Once you understand the basics of how computers work, it's time to learn C. Having seen some assembly already, you'll find it easier to picture what a pointer or a stack frame really is. As you go, pay attention to the topics that form the foundation of low-level programming: pointers and pointer arithmetic, arrays, structs (including padding and alignment), memory allocation and the difference between the stack and the heap, data representation and bitwise operations, and undefined behavior (see [What Does C Expect From You ?](#what-does-c-expect-from-you-)).
 
-- **[All Resources of C Language](https://www.c-language.org/resources)**
-- **[Beej's Guide to C Programming](https://beej.us/guide/bgc/)**
-- **[C FAQ](https://c-faq.com/)**
-- **[Dive into Systems](https://diveintosystems.org/book/)**
-- **[C Interfaces and Implementations](https://github.com/drh/cii)**
+- **[All Resources of C Language](https://www.c-language.org/resources)** (free)
+- **[Beej's Guide to C Programming](https://beej.us/guide/bgc/)** (free)
+- **[C FAQ](https://c-faq.com/)** (free)
+- **[Dive into Systems](https://diveintosystems.org/book/)** (free)
+- **[C Interfaces and Implementations](https://github.com/drh/cii)** (free)
 
 ## 5. Practice Data Structures & Algorithms
 
@@ -611,15 +611,15 @@ Start with the common data structures like [arrays](https://en.wikipedia.org/wik
 
 > DSA doesn't depend on any language, so you can learn the core ideas in whatever you like. Since this roadmap is about low-level programming, though, resources that teach it in C will usually serve you better.
 
-- **[MIT 6.006: Introduction to Algorithms](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/)**
-- **[CS3 Data Structures & Algorithms](https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/index.html)**
-- **[Analysis of Algorithms Lectures](https://www3.cs.stonybrook.edu/~skiena/373/videos/)**
-- **[Notes on Data Structures and Programming Techniques](https://cs.yale.edu/homes/aspnes/classes/223/notes.html)**
-- **[Algorithms for Competitive Programming](https://cp-algorithms.com/)**
-- **[Algorithms Design in C](https://www.ime.usp.br/~pf/algorithms/)**
-- **[C DSA interactive Suite](https://github.com/darshan2456/C_DSA_interactive_suite)**
-- **[Algorithms (Sedgewick & Wayne)](https://algs4.cs.princeton.edu/home/)**
-- **[Algorithm Books](https://github.com/0bprashanthc/algorithm-books/tree/master)**
+- **[MIT 6.006: Introduction to Algorithms](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/)** (free)
+- **[CS3 Data Structures & Algorithms](https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/index.html)** (free)
+- **[Analysis of Algorithms Lectures](https://www3.cs.stonybrook.edu/~skiena/373/videos/)** (free)
+- **[Notes on Data Structures and Programming Techniques](https://cs.yale.edu/homes/aspnes/classes/223/notes.html)** (free)
+- **[Algorithms for Competitive Programming](https://cp-algorithms.com/)** (free)
+- **[Algorithms Design in C](https://www.ime.usp.br/~pf/algorithms/)** (free)
+- **[C DSA interactive Suite](https://github.com/darshan2456/C_DSA_interactive_suite)** (free)
+- **[Algorithms (Sedgewick & Wayne)](https://algs4.cs.princeton.edu/home/)** (free)
+- **[Algorithm Books](https://github.com/0bprashanthc/algorithm-books/tree/master)** (free)
 
 ## 6. Build Small Projects
 
@@ -629,8 +629,8 @@ Reading about concepts is important, but you only really understand them once yo
 
 If you're not sure what to build, here are a few ideas that fit this roadmap well:
 
-- **[Project Based Tutorials in C](https://github.com/nCally/Project-Based-Tutorials-in-C)**
-- **[AMUNIX : Custom Unix Shell Guide](https://github.com/Cryogenicboom/Amunix/blob/main/docs/Part0.md)**
+- **[Project Based Tutorials in C](https://github.com/nCally/Project-Based-Tutorials-in-C)** (free)
+- **[AMUNIX : Custom Unix Shell Guide](https://github.com/Cryogenicboom/Amunix/blob/main/docs/Part0.md)** (free)
 
 ## 7. Learn Modern Low-Level Languages (Optional)
 
@@ -650,11 +650,11 @@ Procedural languages like C are mostly a list of steps telling the computer exac
 
 > C++ keeps evolving, so many old tutorials, books, and videos teach outdated methods or older versions of the language. If you're starting today, stick to modern C++, meaning standards like C++17, C++20, and C++23, since that's how the language is actually used now.
 
-- **[LearnCpp](https://www.learncpp.com/)**
-- **[Programming: Principles and Practice Using C++](https://www.amazon.com/dp/0138308683)**
-- **[A Tour of C++](https://www.amazon.com/dp/0136816487)**
-- **[Cppreference](https://en.cppreference.com/)**
-- **[Data-Oriented Design Resources](https://github.com/dbartolini/data-oriented-design)**
+- **[LearnCpp](https://www.learncpp.com/)** (free)
+- **[Programming: Principles and Practice Using C++](https://www.amazon.com/dp/0138308683)** (paid)
+- **[A Tour of C++](https://www.amazon.com/dp/0136816487)** (paid)
+- **[Cppreference](https://en.cppreference.com/)** (free)
+- **[Data-Oriented Design Resources](https://github.com/dbartolini/data-oriented-design)** (free)
 
 #### Rust
 
@@ -662,18 +662,18 @@ Procedural languages like C are mostly a list of steps telling the computer exac
 
 [Rust](https://en.wikipedia.org/wiki/Rust_(programming_language)) is built for systems programming. Its ownership and borrowing rules are checked at compile time, which gives you memory safety and data-race freedom without a garbage collector.
 
-- **[The Rust Programming Language](https://doc.rust-lang.org/book/)**
-- **[Rustlings](https://github.com/rust-lang/rustlings)**
-- **[Exercism Rust Track](https://exercism.org/tracks/rust)**
-- **[Learning Rust](https://learning-rust.github.io/)**
-- **[This Week in Rust](https://this-week-in-rust.org/)**
-- **[Rust by Example](https://doc.rust-lang.org/rust-by-example/)**
-- **[Beginner's Series to Rust](https://learn.microsoft.com/en-us/shows/beginners-series-to-rust/)**
-- **[The Little Book of Rust Macros](https://veykril.github.io/tlborm/)**
-- **[Learn Rust Page](https://www.rust-lang.org/learn)**
-- **[Rust FFI Omnibus](https://jakegoulding.com/rust-ffi-omnibus/)**
-- **[Rust Cheatsheet](https://cheats.rs/)**
-- **[Awesome Rust](https://github.com/rust-unofficial/awesome-rust)**
+- **[The Rust Programming Language](https://doc.rust-lang.org/book/)** (free)
+- **[Rustlings](https://github.com/rust-lang/rustlings)** (free)
+- **[Exercism Rust Track](https://exercism.org/tracks/rust)** (free)
+- **[Learning Rust](https://learning-rust.github.io/)** (free)
+- **[This Week in Rust](https://this-week-in-rust.org/)** (free)
+- **[Rust by Example](https://doc.rust-lang.org/rust-by-example/)** (free)
+- **[Beginner's Series to Rust](https://learn.microsoft.com/en-us/shows/beginners-series-to-rust/)** (free)
+- **[The Little Book of Rust Macros](https://veykril.github.io/tlborm/)** (free)
+- **[Learn Rust Page](https://www.rust-lang.org/learn)** (free)
+- **[Rust FFI Omnibus](https://jakegoulding.com/rust-ffi-omnibus/)** (free)
+- **[Rust Cheatsheet](https://cheats.rs/)** (free)
+- **[Awesome Rust](https://github.com/rust-unofficial/awesome-rust)** (free)
 
 #### Zig
 
@@ -681,11 +681,11 @@ Procedural languages like C are mostly a list of steps telling the computer exac
 
 [Zig](https://en.wikipedia.org/wiki/Zig_(programming_language)) goes for explicit control and predictable behavior, with no hidden control flow and no hidden allocations. It also has compile-time code execution (`comptime`) and can build and link C code directly, so it works well alongside existing C projects.
 
-- **[Zig Language Reference](https://ziglang.org/documentation/master/)**
-- **[Ziglings](https://codeberg.org/ziglings/exercises)**
-- **[Learning Zig](https://pedropark99.github.io/zig-book/)**
-- **[Zig Learn](https://ziglearn.org/)**
-- **[Awesome Zig](https://github.com/zigcc/awesome-zig)**
+- **[Zig Language Reference](https://ziglang.org/documentation/master/)** (free)
+- **[Ziglings](https://codeberg.org/ziglings/exercises)** (free)
+- **[Learning Zig](https://pedropark99.github.io/zig-book/)** (free)
+- **[Zig Learn](https://ziglearn.org/)** (free)
+- **[Awesome Zig](https://github.com/zigcc/awesome-zig)** (free)
 
 #### Odin
 
@@ -693,11 +693,11 @@ Procedural languages like C are mostly a list of steps telling the computer exac
 
 Odin is a systems programming language built around simplicity and data-oriented design. It uses manual memory management with explicit allocators, and it ships with built-in vector and matrix types, which makes it popular for games and graphics work.
 
-- **[Odin Overview](https://odin-lang.org/docs/overview/)**
-- **[Odin Demo Program](https://github.com/odin-lang/Odin/blob/master/examples/demo/demo.odin)**
-- **[Understanding the Odin Programming Language](https://odinbook.com/)**
-- **[Learn Odin in Y Minutes](https://learnxinyminutes.com/odin/)**
-- **[Awesome Odin](https://github.com/jakubtomsu/awesome-odin)**
+- **[Odin Overview](https://odin-lang.org/docs/overview/)** (free)
+- **[Odin Demo Program](https://github.com/odin-lang/Odin/blob/master/examples/demo/demo.odin)** (free)
+- **[Understanding the Odin Programming Language](https://odinbook.com/)** (paid)
+- **[Learn Odin in Y Minutes](https://learnxinyminutes.com/odin/)** (free)
+- **[Awesome Odin](https://github.com/jakubtomsu/awesome-odin)** (free)
 
 #### C3
 
@@ -705,8 +705,8 @@ Odin is a systems programming language built around simplicity and data-oriented
 
 C3 is a general-purpose programming language with systems-level performance, that scales from drivers and embedded software to games, desktop applications, servers, and developer tools.
 
-- **[All about C3](https://c3programming.com/)**
-- **[Learn & Practice C3](https://github.com/officialmuneebahmad/Learning-Practicing-C3)**
+- **[All about C3](https://c3programming.com/)** (free)
+- **[Learn & Practice C3](https://github.com/officialmuneebahmad/Learning-Practicing-C3)** (free)
 
 ### Non-Procedural Languages
 

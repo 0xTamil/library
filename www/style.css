@@ -175,7 +175,7 @@ body {
 .hub {
     display: flex;
     flex-wrap: wrap;
-    align-items: stretch;
+    align-items: flex-start;
     gap: 16px;
     margin: 8px 0 28px;
     scroll-margin-top: 16px;
@@ -416,12 +416,13 @@ body {
     width: 28px;
     height: 28px;
     border: 1px solid var(--line-strong);
-    border-radius: 50%;
+    border-radius: var(--radius);
+    ;
     background: var(--bg-raised);
 }
 
 .cm-avatars a:hover img {
-    border-color: var(--accent);
+    border-color: var(--ink);
 }
 
 .cm-more {

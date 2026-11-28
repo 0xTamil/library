@@ -69,7 +69,6 @@ A curated collection of resources for learning low-level programming from the gr
       - [8. Game Engine Development](#8-game-engine-development)
       - [9. Audio Systems Programming](#9-audio-systems-programming)
 - [Recommended Creators](#recommended-creators)
-- [Discord](#discord)
 - [License](#license)
 
 ---
@@ -969,16 +968,6 @@ A collection of creators who cover topics related to low-level programming.
 
 **R**
 - **[rats159](https://www.youtube.com/@awesome.rats159)**
-
----
-
-# Discord
-
-Join our Discord server if you need help, want to learn low-level programming, or would like to contribute to the megathread.
-
-  <a href="https://discord.gg/YZRknMKn2K">
-   <img width="200" alt="Nira" src="https://github.com/user-attachments/assets/ceb562e0-5434-4773-ba6f-386d53b83e63" />
-  </a>
 
 ---
 

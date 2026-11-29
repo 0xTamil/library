@@ -39,7 +39,7 @@ A curated collection of resources for learning low-level programming from the gr
       - [RISC-V](#risc-v)
     - [Read What the Compiler Writes](#read-what-the-compiler-writes)
   - [4. C Programming](#4-c-programming)
-  - [5. Practice Data Structures & Algorithms](#5-practice-data-structures--algorithms)
+  - [5. Learn Data Structures & Algorithms](#5-learn-data-structures--algorithms)
   - [6. Build Small Projects](#6-build-small-projects)
   - [7. Learn Modern Low-Level Languages (Optional)](#7-learn-modern-low-level-languages-optional)
     - [Procedural Languages](#procedural-languages)
@@ -496,9 +496,11 @@ add:
 
 ### How Much Assembly Do You Need ?
 
-Not as much as you might think, and you don't need to memorize it. In practice you'll read assembly far more often than you write it. The goal is to look at a few lines, work out what they're doing, and look up any instruction you don't recognize in the manual. Nobody remembers every instruction, and professionals keep the reference open too.
+**Not as much as you might think**. In practice you'll read assembly far more often than you write it. You only need to look at a few lines, understand what they do, and check the manual for any instruction you don't recognize. Nobody remembers every instruction, and professionals keep the reference open too.
 
-Learn enough to follow these:
+How much you need also depends on your field. In game engines, graphics, or network programming, you can get far by reading assembly only when you're debugging or chasing performance. In kernels, firmware, compilers, and security research, you'll deal with it much more often, whether that's reading compiler output, tracking down a crash, or writing small pieces by hand.
+
+Either way, learn enough to follow these:
 
 - Registers and what they're used for
 - Moving data around (loading from and storing to memory)
@@ -590,7 +592,7 @@ Now that you understand how computers work and have read a bit of assembly, it's
 - **[Dive into Systems](https://diveintosystems.org/book/)**
 - **[C Interfaces and Implementations](https://github.com/drh/cii)**
 
-## 5. Practice Data Structures & Algorithms
+## 5. Learn Data Structures & Algorithms
 
 Once you're comfortable writing programs in C, start learning data structures and algorithms (DSA). They're the tools you use to organize data and solve problems efficiently. Don't try to learn everything at once, though. DSA is a big topic, and it's much easier to take in small steps.
 
@@ -766,15 +768,15 @@ You also don't have to lock yourself into one path from day one. Pick something 
 
 ### Low-Level Programming Fields
 
-Here's each field in more detail. They're grouped by theme, not ranked: hardware and operating systems first, then infrastructure and security, then GPU, graphics, and media work.
+Here's each field in a bit more detail.
 
 #### 1. Embedded Systems
 
-Embedded programming means writing software for devices built to do specific jobs, like microcontrollers, robots, car systems, IoT devices, and industrial equipment. Unlike desktop or web development, you'll often work very close to the hardware, where memory, processing power, and energy are all limited.
+Embedded programming means writing software for devices built to do one specific job, like microcontrollers, robots, car systems, and IoT gadgets. Memory, power, and processing speed are limited, and you work directly with the hardware.
 
-You'll mostly use C and C++, and Rust is becoming more popular in some projects. You'll work with microcontrollers like STM32, ESP32, AVR, and ARM Cortex-M, and deal with GPIO, hardware registers, interrupts, timers, DMA, and protocols such as UART, SPI, I²C, and CAN.
+You'll mostly use C and C++, and Rust is becoming more common. Expect to work with chips like STM32, ESP32, and AVR, and with hardware registers, interrupts, timers, and protocols like UART, SPI, and I²C.
 
-> Depending on the project, you may also use sensors, motors, displays, wireless modules, and RTOSes like FreeRTOS or Zephyr. Tools like JTAG, SWD, logic analyzers, and oscilloscopes are common for debugging and testing. Assembly (especially ARM) also shows up a lot, in startup code, interrupt handlers, and debugging.
+> Assembly (especially ARM) shows up in startup code, interrupt handlers, and debugging.
 
 - **[Awesome Embedded](https://github.com/nhivp/Awesome-Embedded)**
 - **[Awesome Embedded Linux](https://github.com/fkromer/awesome-embedded-linux)**
@@ -783,11 +785,11 @@ You'll mostly use C and C++, and Rust is becoming more popular in some projects.
 
 #### 2. Operating Systems Development
 
-Operating systems development is one of the closest software fields to the hardware. You build the software layer between applications and the machine, which manages the CPU, memory, storage, and devices, and working in it gives you a much deeper understanding of how computers really work.
+Operating systems development means building the software layer between applications and the hardware. It manages the CPU, memory, storage, and devices, so working on it teaches you how a computer really works.
 
-You'll commonly use C, C++, Rust, and sometimes Assembly. You'll learn about memory management, virtual memory, process and thread scheduling, interrupts, system calls, file systems, device drivers, synchronization, concurrency, and kernel design. You'll also come across architectures like x86-64, ARM, and RISC-V, and concepts like paging, context switching, bootloaders, and hardware abstraction layers.
+You'll mostly use C, Rust, and some assembly. Expect to work with memory management, process scheduling, interrupts, system calls, file systems, and device drivers. QEMU and GDB are the usual tools for testing and debugging.
 
-> Many OS developers study or contribute to projects like Linux, FreeBSD, Windows internals, Minix, or hobby operating systems. For debugging, tools like GDB, QEMU, Bochs, and kernel debuggers are common. Some parts of a kernel, like the bootloader, context switching, and interrupt entry code, can only be written in assembly.
+> Some parts of a kernel, like the bootloader and context switching, can only be written in assembly.
 
 - **[Rust OSDev](https://rust-osdev.com/)**
 - **[Awesome OS Dev](https://github.com/devse-org/awesome-osdev)**
@@ -796,11 +798,11 @@ You'll commonly use C, C++, Rust, and sometimes Assembly. You'll learn about mem
 
 #### 3. Compilers & Interpreters
 
-Compiler and interpreter development is about understanding what happens behind the scenes when you write and run code. Instead of building apps, you build the tools that read programming languages and turn them into something a computer can run.
+Compiler and interpreter development means building the tools that turn source code into something a computer can run. You learn what really happens between writing code and running it.
 
-You'll learn about lexers, parsers, Abstract Syntax Trees (ASTs), type systems, semantic analysis, Intermediate Representations (IRs), optimizations, and machine code generation, and you'll see how source code passes through several stages before it becomes a program you can run.
+You'll typically use C++, Rust, C, or OCaml. Expect to work through lexers, parsers, syntax trees, type checking, optimization, and code generation, often with the help of LLVM.
 
-> The tech stack often includes languages like C++, Rust, C, OCaml, and Java, along with tools like LLVM, Clang, GCC, MLIR, ANTLR, Flex, and Bison. You may also come across virtual machines, bytecode, JIT compilers, garbage collectors, and CPU architectures like x86-64, ARM, and RISC-V. Knowing assembly is very useful here, since code generation targets it directly.
+> Code generation targets assembly directly, so being able to read it helps a lot here.
 
 - **[Awesome Compilers](https://github.com/aalhour/awesome-compilers)**
 
@@ -808,11 +810,9 @@ You'll learn about lexers, parsers, Abstract Syntax Trees (ASTs), type systems, 
 
 #### 4. Network Systems Programming
 
-Network systems programming is about how computers talk to each other and exchange data over networks. Instead of building websites or user interfaces, you work on the systems underneath that let devices, servers, and apps send, receive, and process data efficiently. It's used in everything from web servers and cloud infrastructure to multiplayer games and distributed systems.
+Network systems programming is about the software that lets computers send and receive data, like web servers, cloud infrastructure, and multiplayer game backends. The focus is on handling many connections quickly and reliably.
 
-You'll commonly use C, C++, Rust, and Go. You'll work with sockets, TCP/IP, UDP, HTTP, WebSockets, DNS, TLS/SSL, packet transmission, routing, and load balancing, plus systems topics like asynchronous programming, multithreading, concurrency, event loops, epoll, io_uring, and performance tuning.
-
-> The tech stack often includes Linux networking, Nginx, HAProxy, Wireshark, gRPC, Redis, Kafka, and cloud platforms. You'll spend a lot of time analyzing network traffic, handling thousands or even millions of connections, reducing latency, and making sure distributed systems talk to each other reliably.
+You'll commonly use C, C++, Rust, and Go. Expect to work with sockets, TCP/IP, UDP, HTTP, DNS, and TLS, plus concurrency, event loops, and performance tuning on Linux. Wireshark is the standard tool for inspecting traffic.
 
 - **[Awesome Networking](https://github.com/facyber/awesome-networking)**
 - **[Awesome Computer Networking](https://github.com/nyquist/awesome-networking)**
@@ -823,11 +823,11 @@ You'll commonly use C, C++, Rust, and Go. You'll work with sockets, TCP/IP, UDP,
 
 #### 5. Cybersecurity
 
-Cybersecurity is about protecting computer systems, networks, applications, and data from attacks, vulnerabilities, and unauthorized access. Instead of mainly building features for users, you learn how systems can be secured, how attackers find weaknesses, and how those weaknesses can be found and fixed.
+Cybersecurity is about finding weaknesses in systems before attackers do, and fixing them. On the low-level side, that means reverse engineering, binary exploitation, and malware analysis.
 
-You'll commonly work with Linux, Windows internals, C, C++, Python, Rust, and scripting languages like Bash or PowerShell. Topics include network security, operating system security, cryptography, secure coding, authentication, authorization, malware analysis, reverse engineering, binary exploitation, digital forensics, incident response, and vulnerability assessment.
+You'll commonly use C, C++, Python, and Rust, along with Linux and Windows internals. Common tools include Ghidra, IDA Pro, Wireshark, and Burp Suite.
 
-> The tech stack often includes tools like Wireshark, Nmap, Burp Suite, Metasploit, Ghidra, IDA Pro, Sysinternals, John the Ripper, Hashcat, and different SIEM platforms. You'll also learn about protocols like TCP/IP, DNS, HTTP/HTTPS, and TLS, and how attackers and defenders deal with modern computer systems. Reverse engineering and binary exploitation in particular require you to be comfortable reading assembly.
+> Reverse engineering and binary exploitation require you to be comfortable reading assembly.
 
 - **[Pwn College](https://pwn.college/)**
 - **[SEED Labs](https://seedsecuritylabs.org/)**
@@ -840,11 +840,9 @@ You'll commonly work with Linux, Windows internals, C, C++, Python, Rust, and sc
 
 #### 6. GPGPU & Parallel Computing
 
-GPGPU (General-Purpose Computing on Graphics Processing Units) means using GPUs for more than drawing graphics. Instead of rendering images, you use the GPU for large calculations that can be split into thousands or even millions of small tasks running at the same time.
+GPGPU means using the GPU for heavy calculations instead of drawing graphics. The work is split into thousands of small tasks that run at the same time, which makes GPUs much faster than CPUs for problems like AI, simulations, and image processing.
 
-You'll commonly work with CUDA, OpenCL, SYCL, HIP, and C++, and learn about parallel programming, threads, warps, kernels, shared memory, memory bandwidth, vectorized computation, and GPU architecture. The usual hardware is NVIDIA, AMD, and Intel GPUs, often paired with powerful CPUs.
-
-> GPGPU is widely used in scientific computing, physics simulations, machine learning, AI, image processing, financial modeling, and other work that needs a lot of computation. Since GPUs have many small cores running tasks in parallel, they can be much faster than CPUs for certain problems.
+You'll use CUDA, OpenCL, SYCL, or HIP, mostly with C++. Expect to learn about threads, kernels, shared memory, and memory bandwidth.
 
 - **[Awesome GPGPU](https://github.com/jslee02/awesome-gpgpu)**
 - **[Before GPU Engineering](https://before-gpu-engineering.github.io/BEFORE-GPU-ENGINEERING/toc.html)**
@@ -854,11 +852,9 @@ You'll commonly work with CUDA, OpenCL, SYCL, HIP, and C++, and learn about para
 
 #### 7. Graphics Programming
 
-Graphics programming sits between programming, math, and GPU hardware. It covers creating and rendering visual content, from simple 2D graphics to realistic 3D worlds in games, simulations, VR, and visualization software. You'll learn how data turns into pixels on the screen and how GPUs render complex scenes efficiently.
+Graphics programming is about turning data into what you see on screen, from simple 2D graphics to 3D worlds in games, simulations, and VR. You also write shaders, which are small programs that run on the GPU.
 
-You'll commonly use C++ with graphics APIs like Vulkan, OpenGL, DirectX 12, and sometimes Metal. You'll come across rendering pipelines, vertex transformations, cameras, lighting, textures, materials, shadows, animation, rasterization, and ray tracing, and you'll write shaders in languages like GLSL and HLSL that run directly on the GPU.
-
-> Graphics programming leans heavily on math like linear algebra, vectors, matrices, transformations, and geometry. You'll work closely with GPUs from NVIDIA, AMD, and Intel, and learn how to speed up rendering and use graphics resources well. It's used in game engines, 3D modeling software, VR/AR apps, scientific visualization, CAD software, simulations, and modern user interfaces.
+You'll mostly use C++ with APIs like Vulkan, OpenGL, DirectX 12, or Metal, and write shaders in GLSL or HLSL. Expect to work with cameras, lighting, textures, rasterization, and ray tracing, and to be comfortable with vectors and matrices.
 
 - **[Awesome Graphics Programming](https://gist.github.com/notnotrobby/ceef71527b4f15869133ba7b397912e9)**
 
@@ -866,11 +862,9 @@ You'll commonly use C++ with graphics APIs like Vulkan, OpenGL, DirectX 12, and 
 
 #### 8. Game Engine Development
 
-Game engine development is one of the broadest areas in low-level programming because it mixes so many fields into one system. Instead of building a whole game, you build the technology games run on. An engine handles graphics, physics, audio, input, memory management, and plenty more, all working together.
+Game engine development means building the technology games run on, not the game itself. An engine ties together graphics, physics, audio, input, and memory management.
 
-You'll mainly work with C++, and sometimes C#, Rust, or scripting languages like Lua. You'll come across rendering, physics, audio, animation, resource management, entity-component systems (ECS), memory allocators, multithreading, scripting, and asset pipelines. Graphics APIs like Vulkan, DirectX, and OpenGL are common, along with math like vectors, matrices, transformations, and collision detection.
-
-> Game engine developers often work with technologies found in engines like Unreal Engine, Unity, Godot, Source Engine, or custom engines. The field also overlaps with graphics programming, audio systems programming, physics simulation, networking, tools development, and performance optimization.
+You'll mostly use C++, sometimes C# or Rust, with Lua for scripting. Expect to work with rendering, physics, entity-component systems (ECS), memory allocators, multithreading, and asset pipelines. It overlaps a lot with graphics and audio.
 
 - **[Awesome Game Engine Dev](https://github.com/stevinz/awesome-game-engine-dev)**
 - **[Awesome Game Engines](https://github.com/ChessMax/awesome-game-engines)**
@@ -879,11 +873,9 @@ You'll mainly work with C++, and sometimes C#, Rust, or scripting languages like
 
 #### 9. Audio Systems Programming
 
-Audio systems programming is about capturing, processing, and playing sound with software that has to keep up with the real world. Instead of building the buttons and menus of a music app, you work on the engine underneath, the code that keeps the speakers fed with samples on time, mixes many sounds together, applies effects, and talks to the sound hardware through the operating system.
+Audio systems programming is about capturing, processing, and playing sound in real time. You build the engine underneath music apps and games, which keeps the speakers fed on time, mixes sounds together, and applies effects.
 
-You'll commonly use C, C++, and Rust. You'll learn about digital audio basics like sample rate, bit depth, channels, and buffers, along with latency, real-time programming, digital signal processing (DSP), synthesis, mixing, and resampling. On the system side you'll work with audio APIs like ALSA, JACK, PipeWire, and PulseAudio on Linux, WASAPI and ASIO on Windows, and Core Audio on macOS.
-
-> The tech stack often includes libraries like PortAudio, miniaudio, RtAudio, and SDL, frameworks like JUCE, and plugin formats like VST3, Audio Units, CLAP, and LV2. It also overlaps with game engines, embedded systems like synthesizers and effects pedals, and operating system audio drivers.
+You'll commonly use C, C++, and Rust. Expect to learn about sample rate, buffers, latency, and digital signal processing (DSP). On the system side you'll use audio APIs like ALSA, JACK, and PipeWire on Linux, WASAPI on Windows, and Core Audio on macOS, along with libraries like miniaudio, PortAudio, and JUCE.
 
 - **[Awesome Audio DSP](https://github.com/BillyDM/Awesome-Audio-DSP)**
 

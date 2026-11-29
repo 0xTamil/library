@@ -229,7 +229,7 @@ Learning low-level programming is not always easy. At some point you'll be stuck
 
 If you want a more realistic picture of what learning to program looks like, we highly recommend this article:
 
-- **[Teach Yourself Programming in Ten Years](https://www.norvig.com/21-days.html)**: A classic that sets realistic expectations about learning programming and explains why getting good takes time, patience, and steady practice.
+- **[Teach Yourself Programming in Ten Years](https://www.norvig.com/21-days.html)**: A classic article that sets realistic expectations about learning programming and explains why getting good takes time, patience, and steady practice.
 
 ### Project-Based Learning
 
@@ -308,7 +308,7 @@ Also notice that "low-level" isn't an on/off switch, it's a spectrum. You can be
 
 ### Why We Stop at Embedded
 
-Low-level programming on its own is a massive topic, because almost anything can be made low-level if you push it far enough: a game, a database, a cryptography routine, a video codec, even a web server. To keep this wiki focused, we stay in the overlap from the points above: software that other software depends on, written with direct control over the machine. We call that **low-level systems programming**, and whenever you see "low-level" in this wiki, that's usually what it means.
+Low-level programming on its own is a massive topic, because almost anything can be made low-level if you push it far enough: a game, a database, a cryptography routine, a video codec, even a web server. To keep this wiki focused, we cover the part of low-level programming that overlaps with systems programming, meaning software that other software depends on. So whenever you see "low-level" in this wiki, it usually means low-level programming with a focus on systems programming.
 
 Embedded systems is the lowest field we cover, and it sits right inside that overlap. Firmware is systems software, because it's the layer that runs the device and everything else on it depends on it. It's also low-level, because you talk to hardware registers, interrupts, and timers directly. A small RTOS is basically a tiny operating system. So embedded counts as low-level *and* systems at the same time.
 
@@ -420,9 +420,7 @@ int *p = static_cast<int *>(malloc(10 * sizeof(int)));
 Seeing them as siblings also helps when you're deciding which one to learn. You'll often hear "learn C before C++," especially for low-level work, and the reasoning is that C shows you much more of what's happening under the hood.
 
 - **C** has relatively few abstractions, so you're pushed to understand memory, pointers, strings, and data representation instead of letting language features handle them for you. That makes it a good way to learn how programs really work.
-- **C++** gives you many more abstractions and tools, like classes, templates, RAII, and the standard library, which let you build bigger and more complex software without writing everything yourself. The catch is that you can use all of it without fully understanding what's going on underneath. That doesn't make C++ automatically high-level, though. You choose how much abstraction to use, and you can write code that's very close to C when you need direct control.
-
-> **What is RAII ?** Resource Acquisition Is Initialization is a C++ idea where a resource (memory, a file, a lock) is tied to an object's lifetime. When the object goes out of scope, its destructor releases the resource automatically, so you don't have to remember to call `free()` or `close()` yourself.
+- **C++** gives you many more abstractions and tools, like classes, templates, [RAII](https://en.wikipedia.org/wiki/Resource_acquisition_is_initialization), and the standard library, which let you build bigger and more complex software without writing everything yourself. The catch is that you can use all of it without fully understanding what's going on underneath. That doesn't make C++ automatically high-level, though. You choose how much abstraction to use, and you can write code that's very close to C when you need direct control.
 
 Both C and C++ are powerful and widely used for low-level work, and neither is better in every situation. So, do you have to learn C before C++ ?
 
@@ -473,6 +471,7 @@ The better you understand how a computer works inside, the easier it is to see w
 - **[Computer Systems: A Programmer's Perspective](https://www.amazon.com/dp/9332573905/)**
 - **[The Hidden Language of Computer Hardware and Software](https://charlespetzold.com/code/)**
 - **[Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/)**
+- **[Low-Level Programming](https://evalandaply.neocities.org/books/lowlevelprogramming.pdf)**
 
 ## 3. Assembly
 
@@ -623,6 +622,7 @@ Reading about concepts is important, but you only really understand them once yo
 If you're not sure what to build, here are a few ideas that fit this roadmap well:
 
 - **[Project Based Tutorials in C](https://github.com/nCally/Project-Based-Tutorials-in-C)**
+- **[Build Your Own X](https://github.com/codecrafters-io/build-your-own-x)**
 - **[AMUNIX : Custom Unix Shell Guide](https://github.com/Cryogenicboom/Amunix/blob/main/docs/Part0.md)**
 
 ## 7. Learn Modern Low-Level Languages (Optional)

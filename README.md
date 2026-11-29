@@ -745,9 +745,9 @@ If you're new to low-level programming, it's hard to tell where to start. There 
 
 #### Following the Language You Like
 
-An easy way to explore fields is to start from a language you already enjoy. Different areas tend to favor certain languages, and many of them have a few that are basically the industry standard. The languages column in the table above is a good place to start.
+An easy way to explore fields is to start from a language you already enjoy. Different areas tend to favor certain languages, and many of them have a few that are basically the industry standard.
 
-> For example, if you enjoy writing C++, you might like Game Engine Development, Graphics Programming, Audio Systems Programming, or GPGPU and Parallel Computing, since C++ is used heavily in those fields. Instead of forcing yourself to pick a specialization first, you can look at where your favorite language is commonly used and explore from there.
+For example, if you enjoy writing C++, you might like Game Engine Development, Graphics Programming, Audio Systems Programming, or GPGPU and Parallel Computing, since C++ is used heavily in those fields. Instead of forcing yourself to pick a specialization first, you can look at where your favorite language is commonly used and explore from there.
 
 #### Following How Close You Want to Be to Hardware
 
@@ -755,7 +755,7 @@ Another way is to think about how much you want to deal with real hardware and e
 
 Some areas need very little electronics knowledge, while others need a deep understanding of digital logic and computer architecture. In general, the closer a field is to the hardware, the more you'll need to know about how electronic systems work.
 
-> For example, Embedded Systems sits much closer to the hardware layer than something like Network Systems Programming, so it usually needs a stronger understanding of electronics. As explained in [Why We Stop at Embedded](#why-we-stop-at-embedded), going even lower, into hardware design itself, is outside the scope of this wiki.
+For example, Embedded Systems sits much closer to the hardware layer than something like Network Systems Programming, so it usually needs a stronger understanding of electronics. As explained in [Why We Stop at Embedded](#why-we-stop-at-embedded), going even lower, into hardware design itself, is outside the scope of this wiki.
 
 #### Following Your Interests
 
@@ -953,9 +953,3 @@ A collection of creators who cover topics related to low-level programming.
 - **[rats159](https://www.youtube.com/@awesome.rats159)**
 
 ---
-
-# License
-
-This project is released under the **CC0 1.0 Universal** license, placing the content in the public domain where legally possible.
-
-[![CC0](http://mirrors.creativecommons.org/presskit/buttons/88x31/svg/cc-zero.svg)](https://creativecommons.org/publicdomain/zero/1.0/)

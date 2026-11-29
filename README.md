@@ -30,14 +30,14 @@ A curated collection of resources for learning low-level programming from the gr
 - [Let's Gooo !](#lets-gooo-)
 - [Roadmap](#roadmap)
   - [1. Basic Electronics](#1-basic-electronics)
-  - [2. Assembly](#2-assembly)
+  - [2. Computer Fundamentals](#2-computer-fundamentals)
+  - [3. Assembly](#3-assembly)
     - [How Much Assembly Do You Need ?](#how-much-assembly-do-you-need-)
     - [Picking an Architecture](#picking-an-architecture)
       - [x86-64](#x86-64)
       - [ARM](#arm)
       - [RISC-V](#risc-v)
     - [Read What the Compiler Writes](#read-what-the-compiler-writes)
-  - [3. Computer Fundamentals](#3-computer-fundamentals)
   - [4. C Programming](#4-c-programming)
   - [5. Practice Data Structures & Algorithms](#5-practice-data-structures--algorithms)
   - [6. Build Small Projects](#6-build-small-projects)
@@ -436,11 +436,11 @@ Starting with C and moving to C++ later works too. Learning C first can make it 
 
 ## Let's Gooo !
 
-Now that you have a rough idea of what low-level programming is, it's time to start learning. We're not going to start with building an operating system on day one. We begin with a little electronics, take a first look at assembly, then cover the computer fundamentals, and slowly work our way up from there.
+Now that you have a rough idea of what low-level programming is, it's time to start learning. We're not going to start with building an operating system on day one. We begin with a little electronics, then cover the computer fundamentals, take a first look at assembly, and slowly work our way up from there.
 
 Take your time with the roadmap. Low-level programming is a broad field, and it's normal for some topics to take longer than others. Focus on actually understanding the fundamentals instead of rushing through them.
 
-Each section in the roadmap starts with a short explanation, followed by a list of recommended resources. They're mostly in priority order, so start with the first one and work down the list when you want another explanation or a deeper look. Some sections put a book before the official website, while others start with the official docs, so just follow the order given. Every resource is also tagged **free** or **paid**, so you can see the cost before you click. Plenty of excellent material is free, and paid resources are only listed when they're worth the money.
+Each section in the roadmap starts with a short explanation, followed by a list of recommended resources. They're mostly in priority order, so start with the first one and work down the list when you want another explanation or a deeper look. Some sections put a book before the official website, while others start with the official docs, so just follow the order given.
 
 > One of the most useful skills a programmer can have is finding and understanding information on their own. Tutorials are great, but they shouldn't be your only way of learning. Get comfortable reading documentation, researching topics, trying things in code, and figuring stuff out yourself, because that will help you long after you finish this roadmap.
 
@@ -458,12 +458,25 @@ You don't need deep knowledge of electronics before learning C or low-level prog
 
 Nobody expects you to become an electrical engineer here. Get comfortable with voltage and current, [logic gates](https://en.wikipedia.org/wiki/Logic_gate), and how gates combine into [digital circuits](https://en.wikipedia.org/wiki/Electronic_circuit#Digital_circuits). It also helps to understand the difference between combinational circuits, where the output depends only on the current inputs (an adder, for example), and sequential circuits, which hold state in flip-flops and change on a clock signal. Registers and memory are built from the second kind, and a CPU is essentially both kinds wired together, which makes it much easier to see what the machine is really doing underneath.
 
-- **[MIT OpenCourseWare: Circuits & Electronics](https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/)** (free)
-- **[Nand2Tetris](https://www.nand2tetris.org/)** (free)
+- **[MIT OpenCourseWare: Circuits & Electronics](https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/)**
+- **[Nand2Tetris](https://www.nand2tetris.org/)**
 
-## 2. Assembly
+## 2. Computer Fundamentals
 
-Once you've seen how gates and circuits work, the next question is how a CPU gets told what to do with them. [Assembly](https://en.wikipedia.org/wiki/Assembly_language) is the answer. Every CPU family defines an instruction set architecture (ISA), which is the set of instructions, registers, and memory rules that software can use. Assembly is the readable text form of those instructions, the step right above the machine code from the layers diagram earlier. Most assembly instructions map one to one to a machine instruction, although an assembler also gives you labels, directives, macros, and sometimes pseudo-instructions that expand into real ones.
+With some electronics behind you, start building a strong base in computer fundamentals. This is one of the most important parts of the roadmap, since a lot of low-level concepts are built on top of it. Gates and circuits are only the hardware side of the story, so this is where you learn how they come together into a working computer.
+
+Learn how data is represented (two's complement for signed integers, IEEE 754 for floating point, endianness, alignment), how the CPU fetches, decodes, and executes instructions, and how memory is organized, from registers and [caches](https://en.wikipedia.org/wiki/Cache_(computing)) down to RAM, storage, and virtual memory. The deeper you go, the more things like binary, [microarchitecture](https://en.wikipedia.org/wiki/Microarchitecture), [ISA](https://en.wikipedia.org/wiki/Instruction_set_architecture), [registers](https://en.wikipedia.org/wiki/Processor_register), and instruction execution will matter.
+
+The better you understand how a computer works inside, the easier it is to see what happens when your code runs. Plenty of confusing low-level concepts start making sense once these fundamentals are in place, and assembly, which comes next, will be much easier to follow.
+
+- **[Exploring How Computers Work](https://www.youtube.com/watch?v=QZwneRb-zqA)**
+- **[Computer Systems: A Programmer's Perspective](https://www.amazon.com/dp/9332573905/)**
+- **[The Hidden Language of Computer Hardware and Software](https://charlespetzold.com/code/)**
+- **[Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/)**
+
+## 3. Assembly
+
+Now that you know how a CPU fetches and executes instructions, the next question is how it actually gets told what to do. [Assembly](https://en.wikipedia.org/wiki/Assembly_language) is the answer. Every CPU family defines an instruction set architecture (ISA), which is the set of instructions, registers, and memory rules that software can use. Assembly is the readable text form of those instructions, the step right above the machine code from the layers diagram earlier. Most assembly instructions map one to one to a machine instruction, although an assembler also gives you labels, directives, macros, and sometimes pseudo-instructions that expand into real ones.
 
 Here's a tiny C function and the x86-64 assembly (Intel syntax) that GCC produces for it with optimization turned on:
 
@@ -483,15 +496,17 @@ add:
 
 ### How Much Assembly Do You Need ?
 
-It depends on where you end up. Some fields, like game engines, graphics, or network programming, don't need much assembly to get started, and you can get pretty far reading it only when you're debugging or chasing performance. Low-level systems work is a different story. Kernels, firmware, compilers, and security research all touch assembly, whether you're writing it, reading what a compiler generated, or tracking down a nasty crash. Since that's what this wiki is about, it comes early in the roadmap. The field sections later on point out where assembly shows up in each one.
+Not as much as you might think, and you don't need to memorize it. In practice you'll read assembly far more often than you write it. The goal is to look at a few lines, work out what they're doing, and look up any instruction you don't recognize in the manual. Nobody remembers every instruction, and professionals keep the reference open too.
 
-You don't need to write big programs in assembly. To begin with, focus on being able to read and write small pieces of it:
+Learn enough to follow these:
 
 - Registers and what they're used for
 - Moving data around (loading from and storing to memory)
 - Basic arithmetic and logic instructions
 - Comparisons and jumps, which is how `if` statements and loops work at this level
 - The stack, and how functions are called and return
+
+That's enough to read what a compiler generates, step through code in a debugger, and make sense of a crash. Writing assembly by hand only comes up in a few places, like boot code, interrupt handlers, or a tight performance routine, and you can learn that when you actually need it.
 
 ### Picking an Architecture
 
@@ -519,7 +534,7 @@ add eax, ebx              addl %ebx, %eax
 
 > Notice that the operand order is reversed. Intel puts the destination first, AT&T puts it last. This trips up almost every beginner at least once.
 
-- **[Introduction to x86-64](https://github.com/0xAX/asm)** (free)
+- **[Introduction to x86-64](https://github.com/0xAX/asm)**
 
 #### ARM
 
@@ -535,8 +550,8 @@ add w1, w1, w2      // arithmetic only works on registers
 
 > ARM comes in more than one flavor. 64-bit ARM (AArch64) is what you find in phones, Macs, and servers, while 32-bit ARM, especially Cortex-M with the Thumb instruction set, is common on microcontrollers. Check which one a resource teaches before you dive in.
 
-- **[ARM Assembly Basics (Azeria Labs)](https://azeria-labs.com/writing-arm-assembly-part-1/)** (free)
-- **[Arm Architecture Reference Manual](https://developer.arm.com/documentation/ddi0487/latest)** (free)
+- **[ARM Assembly Basics (Azeria Labs)](https://azeria-labs.com/writing-arm-assembly-part-1/)**
+- **[Arm Architecture Reference Manual](https://developer.arm.com/documentation/ddi0487/latest)**
 
 #### RISC-V
 
@@ -546,12 +561,12 @@ RISC-V is an open instruction set that anyone can implement without paying licen
 
 > You don't need a RISC-V board to start. Simulators and emulators like QEMU let you run RISC-V programs on your normal computer.
 
-- **[RISCV Learn](https://github.com/riscv/learn)** (free)
-- **[Easy RISCV](https://easyriscv.dram.page/)** (free)
+- **[RISCV Learn](https://github.com/riscv/learn)**
+- **[Easy RISCV](https://easyriscv.dram.page/)**
 
 ### Read What the Compiler Writes
 
-Learn the basics here first, then once you reach C a couple of steps later, come back and write small C programs and compare them with the assembly the compiler produces. You can try it yourself by saving the `add` function from earlier as `add.c`:
+Learn the basics here first, then once you reach C in the next section, come back and write small C programs and compare them with the assembly the compiler produces. You can try it yourself by saving the `add` function from earlier as `add.c`:
 
 ```bash
 gcc -S -O1 -masm=intel add.c -o add.s   # writes the assembly to add.s
@@ -561,32 +576,19 @@ gcc -S -O1 -masm=intel add.c -o add.s   # writes the assembly to add.s
 
 Compiler Explorer shows the same thing side by side with your code in the browser. Change the code a bit, watch how the output changes. After a while you'll have a pretty good idea of what the compiler does for you behind the scenes.
 
-- **[Compiler Explorer](https://godbolt.org/)** 
-
-## 3. Computer Fundamentals
-
-With some electronics and assembly behind you, start building a strong base in computer fundamentals. This is one of the most important parts of the roadmap, since a lot of low-level concepts are built on top of it. You've already bumped into things like registers and the ISA in the assembly section, so this is where you learn why they work the way they do.
-
-Learn how data is represented (two's complement for signed integers, IEEE 754 for floating point, endianness, alignment), how the CPU fetches, decodes, and executes instructions, and how memory is organized, from registers and [caches](https://en.wikipedia.org/wiki/Cache_(computing)) down to RAM, storage, and virtual memory. The deeper you go, the more things like binary, [microarchitecture](https://en.wikipedia.org/wiki/Microarchitecture), [ISA](https://en.wikipedia.org/wiki/Instruction_set_architecture), [registers](https://en.wikipedia.org/wiki/Processor_register), and instruction execution will matter.
-
-The better you understand how a computer works inside, the easier it is to see what happens when your code runs. Plenty of confusing low-level concepts start making sense once these fundamentals are in place.
-
-- **[Exploring How Computers Work](https://www.youtube.com/watch?v=QZwneRb-zqA)**
-- **[Computer Systems: A Programmer's Perspective](https://www.amazon.com/dp/9332573905/)** (paid)
-- **[The Hidden Language of Computer Hardware and Software](https://charlespetzold.com/code/)** (paid)
-- **[Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/)** (paid)
+- **[Compiler Explorer](https://godbolt.org/)**
 
 ## 4. C Programming
 
 <img width="150" alt="c_512x512" src="https://github.com/user-attachments/assets/4b52552b-d591-4bf8-9d59-64f2e86d61cc" />
 
-Once you understand the basics of how computers work, it's time to learn C. Having seen some assembly already, you'll find it easier to picture what a pointer or a stack frame really is. As you go, pay attention to the topics that form the foundation of low-level programming: pointers and pointer arithmetic, arrays, structs (including padding and alignment), memory allocation and the difference between the stack and the heap, data representation and bitwise operations, and undefined behavior (see **[What Does C Expect From You ?](#what-does-c-expect-from-you-)**).
+Now that you understand how computers work and have read a bit of assembly, it's time to learn C. That background makes it easier to picture what a pointer or a stack frame really is. As you go, pay attention to the topics that form the foundation of low-level programming: pointers and pointer arithmetic, arrays, structs (including padding and alignment), memory allocation and the difference between the stack and the heap, data representation and bitwise operations, and undefined behavior (see **[What Does C Expect From You ?](#what-does-c-expect-from-you-)**).
 
-- **[All Resources of C Language](https://www.c-language.org/resources)** (free)
-- **[Beej's Guide to C Programming](https://beej.us/guide/bgc/)** (free)
-- **[C FAQ](https://c-faq.com/)** (free)
-- **[Dive into Systems](https://diveintosystems.org/book/)** (free)
-- **[C Interfaces and Implementations](https://github.com/drh/cii)** (free)
+- **[All Resources of C Language](https://www.c-language.org/resources)**
+- **[Beej's Guide to C Programming](https://beej.us/guide/bgc/)**
+- **[C FAQ](https://c-faq.com/)**
+- **[Dive into Systems](https://diveintosystems.org/book/)**
+- **[C Interfaces and Implementations](https://github.com/drh/cii)**
 
 ## 5. Practice Data Structures & Algorithms
 
@@ -600,11 +602,11 @@ After each topic, solve a few small problems before moving on. Don't worry about
 
 > DSA doesn't depend on any language, so you can learn the core ideas in whatever you like. Since this roadmap is about low-level programming, though, resources that teach it in C will usually serve you better.
 
-- **[MIT 6.006: Introduction to Algorithms](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/)** 
-- **[CS3 Data Structures & Algorithms](https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/index.html)** 
+- **[MIT 6.006: Introduction to Algorithms](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/)**
+- **[CS3 Data Structures & Algorithms](https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/index.html)**
 - **[Analysis of Algorithms Lectures](https://www3.cs.stonybrook.edu/~skiena/373/videos/)**
-- **[Notes on Data Structures and Programming Techniques](https://cs.yale.edu/homes/aspnes/classes/223/notes.html)** (free)
-- **[Algorithms for Competitive Programming](https://cp-algorithms.com/)** 
+- **[Notes on Data Structures and Programming Techniques](https://cs.yale.edu/homes/aspnes/classes/223/notes.html)**
+- **[Algorithms for Competitive Programming](https://cp-algorithms.com/)**
 - **[Algorithms Design in C](https://www.ime.usp.br/~pf/algorithms/)**
 - **[C DSA interactive Suite](https://github.com/darshan2456/C_DSA_interactive_suite)**
 - **[Algorithms (Sedgewick & Wayne)](https://algs4.cs.princeton.edu/home/)**
@@ -619,7 +621,7 @@ Reading about concepts is important, but you only really understand them once yo
 If you're not sure what to build, here are a few ideas that fit this roadmap well:
 
 - **[Project Based Tutorials in C](https://github.com/nCally/Project-Based-Tutorials-in-C)**
-- **[AMUNIX : Custom Unix Shell Guide](https://github.com/Cryogenicboom/Amunix/blob/main/docs/Part0.md)** 
+- **[AMUNIX : Custom Unix Shell Guide](https://github.com/Cryogenicboom/Amunix/blob/main/docs/Part0.md)**
 
 ## 7. Learn Modern Low-Level Languages (Optional)
 
@@ -639,9 +641,9 @@ Procedural languages like C are mostly a list of steps telling the computer exac
 
 > C++ keeps evolving, so many old tutorials, books, and videos teach outdated methods or older versions of the language. If you're starting today, stick to modern C++, meaning standards like C++17, C++20, and C++23, since that's how the language is actually used now.
 
-- **[LearnCpp](https://www.learncpp.com/)** 
+- **[LearnCpp](https://www.learncpp.com/)**
 - **[Programming: Principles and Practice Using C++](https://www.amazon.com/dp/0138308683)**
-- **[A Tour of C++](https://www.amazon.com/dp/0136816487)** 
+- **[A Tour of C++](https://www.amazon.com/dp/0136816487)**
 - **[Cppreference](https://en.cppreference.com/)**
 - **[Data-Oriented Design Resources](https://github.com/dbartolini/data-oriented-design)**
 
@@ -652,9 +654,9 @@ Procedural languages like C are mostly a list of steps telling the computer exac
 [Rust](https://en.wikipedia.org/wiki/Rust_(programming_language)) is built for systems programming. Its ownership and borrowing rules are checked at compile time, which gives you memory safety and data-race freedom without a garbage collector.
 
 - **[The Rust Programming Language](https://doc.rust-lang.org/book/)**
-- **[Rustlings](https://github.com/rust-lang/rustlings)** 
+- **[Rustlings](https://github.com/rust-lang/rustlings)**
 - **[Exercism Rust Track](https://exercism.org/tracks/rust)**
-- **[Learning Rust](https://learning-rust.github.io/)** 
+- **[Learning Rust](https://learning-rust.github.io/)**
 - **[This Week in Rust](https://this-week-in-rust.org/)**
 - **[Rust by Example](https://doc.rust-lang.org/rust-by-example/)**
 - **[Beginner's Series to Rust](https://learn.microsoft.com/en-us/shows/beginners-series-to-rust/)**
@@ -674,7 +676,7 @@ Procedural languages like C are mostly a list of steps telling the computer exac
 - **[Ziglings](https://codeberg.org/ziglings/exercises)**
 - **[Learning Zig](https://pedropark99.github.io/zig-book/)**
 - **[Zig Learn](https://ziglearn.org/)**
-- **[Awesome Zig](https://github.com/zigcc/awesome-zig)** 
+- **[Awesome Zig](https://github.com/zigcc/awesome-zig)**
 
 #### Odin
 
@@ -685,7 +687,7 @@ Odin is a systems programming language built around simplicity and data-oriented
 - **[Odin Overview](https://odin-lang.org/docs/overview/)**
 - **[Odin Demo Program](https://github.com/odin-lang/Odin/blob/master/examples/demo/demo.odin)**
 - **[Understanding the Odin Programming Language](https://odinbook.com/)**
-- **[Learn Odin in Y Minutes](https://learnxinyminutes.com/odin/)** 
+- **[Learn Odin in Y Minutes](https://learnxinyminutes.com/odin/)**
 - **[Awesome Odin](https://github.com/jakubtomsu/awesome-odin)**
 
 #### C3
@@ -695,7 +697,7 @@ Odin is a systems programming language built around simplicity and data-oriented
 C3 is a general-purpose programming language with systems-level performance, that scales from drivers and embedded software to games, desktop applications, servers, and developer tools.
 
 - **[All about C3](https://c3programming.com/)**
-- **[Learn & Practice C3](https://github.com/officialmuneebahmad/Learning-Practicing-C3)** 
+- **[Learn & Practice C3](https://github.com/officialmuneebahmad/Learning-Practicing-C3)**
 
 ### Non-Procedural Languages
 
@@ -729,7 +731,7 @@ The point of learning extra languages is to deepen your understanding of program
 
 ## 8. Pick a Specialized Field
 
-By now you should have a solid base in electronics, assembly, computer fundamentals, C, data structures and algorithms, and some hands-on project experience. From here you can start exploring the specific area of low-level programming that interests you most.
+By now you should have a solid base in electronics, computer fundamentals, assembly, C, data structures and algorithms, and some hands-on project experience. From here you can start exploring the specific area of low-level programming that interests you most.
 
 There's no rush to specialize. Many beginners jump into advanced topics too early, before the fundamentals are solid, and end up struggling. A strong base makes the specialized topics much easier later on.
 

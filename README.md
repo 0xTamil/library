@@ -449,7 +449,7 @@ Each section in the roadmap starts with a short explanation, followed by a list 
 # Roadmap
 
 <p align="center">
-  <img width="300" alt="Roadmap" src="https://github.com/user-attachments/assets/e390e835-4b3a-4410-8399-46203d300b8e" />
+  <img width="300" alt="Roadmap" src="https://github.com/user-attachments/assets/b5e0a77e-4e63-4986-87d5-94a3068a0009" />
 </p>
 
 ## 1. Basic Electronics

@@ -720,29 +720,6 @@ body {
     font-weight: 600;
 }
 
-/* tags */
-.content .tag {
-    display: inline-block;
-    margin-left: 5px;
-    padding: 0 4px;
-    border-radius: var(--radius);
-    color: #000000;
-    font-size: 0.625rem;
-    font-weight: 600;
-    line-height: 1.5;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    vertical-align: middle;
-}
-
-.content .tag-free {
-    background: #4dff9e;
-}
-
-.content .tag-paid {
-    background: #ff5f5f;
-}
-
 /* wikipedia hover preview, fixed so it never widens the page */
 .wiki-preview {
     position: fixed;

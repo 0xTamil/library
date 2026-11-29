@@ -60,30 +60,6 @@ function prepareLinks(root) {
     });
 }
 
-const TAG_PATTERN = /^(\s*)\((free|paid)\)/i;
-
-// Tag system
-function prepareTags(root) {
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    const hits = [];
-
-    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-        if (node.parentElement.closest('pre, code, a')) continue;
-        const prev = node.previousSibling;
-        const afterLink = prev && prev.nodeType === 1 && (prev.matches('a') || prev.querySelector('a'));
-        if (afterLink && TAG_PATTERN.test(node.nodeValue)) hits.push(node);
-    }
-
-    hits.forEach((node) => {
-        const [match, space, kind] = node.nodeValue.match(TAG_PATTERN);
-        const tag = document.createElement('span');
-        tag.className = `tag tag-${kind.toLowerCase()}`;
-        tag.textContent = kind.toLowerCase();
-        node.nodeValue = node.nodeValue.slice(match.length);
-        node.before(space, tag);
-    });
-}
-
 /**
  * Turns README markdown into a detached DOM tree with ids, fixed links
  * and highlighted code. Returns the tree and its headings.
@@ -93,7 +69,6 @@ export function parseReadme(markdown) {
     source.innerHTML = marked.parse(markdown, { gfm: true });
     stripManualToc(source);
     prepareLinks(source);
-    prepareTags(source);
 
     const headings = [...source.querySelectorAll(HEADING_SELECTOR)];
     const seen = new Set();

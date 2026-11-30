@@ -48,6 +48,8 @@ A curated collection of resources for learning low-level programming from the gr
       - [Zig](#zig)
       - [Odin](#odin)
       - [C3](#c3)
+      - [Jai](#jai)
+      - [Go](#golang)
     - [Non-Procedural Languages](#non-procedural-languages)
       - [Ante](#ante)
       - [Carp](#carp)
@@ -697,6 +699,26 @@ C3 is a general-purpose programming language with systems-level performance, tha
 
 - **[All about C3](https://c3programming.com/)**
 - **[Learn & Practice C3](https://github.com/officialmuneebahmad/Learning-Practicing-C3)**
+
+#### Jai
+
+<img width="150" alt="Jai" src="https://github.com/user-attachments/assets/eae9f0a0-0973-4358-a65f-a6bea61953de" />
+
+Jai is a language by Jonathan Blow, the developer of Braid and The Witness, built for game programming but also suited for systems programming. It has no garbage collector, a very fast compiler, and strong compile-time code execution.
+
+> Jai is still in closed beta, so you can't download the compiler yet. A public release is expected in 2027.
+
+- **[All about Jai](https://jaiprogramming.com/)**
+
+#### Golang
+
+<img width="180" alt="Golang" src="https://github.com/user-attachments/assets/71c2a19c-af22-4577-b370-761c8d3b0910" />
+
+Go is a language created at Google, built for simple and fast systems and network programming. It has a garbage collector, built-in concurrency with goroutines and channels, and a very fast compiler.
+
+> Go is a bit different from the other languages here because it has a garbage collector, so it gives you less low-level control. It's still widely used for systems programming, like servers, cloud infrastructure, and networking tools, so we included it here as a way to learn how to build systems.
+
+- **[Go Wiki](https://go.dev/wiki/Learn)**
 
 ### Non-Procedural Languages
 

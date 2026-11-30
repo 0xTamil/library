@@ -49,7 +49,7 @@ A curated collection of resources for learning low-level programming from the gr
       - [Odin](#odin)
       - [C3](#c3)
       - [Jai](#jai)
-      - [Go](#golang)
+      - [Golang](#golang)
     - [Non-Procedural Languages](#non-procedural-languages)
       - [Ante](#ante)
       - [Carp](#carp)
@@ -702,7 +702,7 @@ C3 is a general-purpose programming language with systems-level performance, tha
 
 #### Jai
 
-<img width="150" alt="Jai" src="https://github.com/user-attachments/assets/eae9f0a0-0973-4358-a65f-a6bea61953de" />
+<img width="180" alt="Jai" src="https://github.com/user-attachments/assets/eae9f0a0-0973-4358-a65f-a6bea61953de" />
 
 Jai is a language by Jonathan Blow, the developer of Braid and The Witness, built for game programming but also suited for systems programming. It has no garbage collector, a very fast compiler, and strong compile-time code execution.
 
@@ -712,7 +712,7 @@ Jai is a language by Jonathan Blow, the developer of Braid and The Witness, buil
 
 #### Golang
 
-<img width="180" alt="Golang" src="https://github.com/user-attachments/assets/71c2a19c-af22-4577-b370-761c8d3b0910" />
+<img width="200" alt="Golang" src="https://github.com/user-attachments/assets/1c78d6d8-2e94-4362-8eaa-a77140415d78" />
 
 Go is a language created at Google, built for simple and fast systems and network programming. It has a garbage collector, built-in concurrency with goroutines and channels, and a very fast compiler.
 
